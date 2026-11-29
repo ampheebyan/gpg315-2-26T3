@@ -17,12 +17,14 @@ namespace PUCS.Scripts
         
         [Header("Shake Settings")]
         // Camera shake intensity
-        public float sh_intensity;
+        public float sh_intensity = 10f;
+        public float sh_decay = .75f;
         
         [Header("Zoom Settings")]
         // Scroll zoom
-        public bool z_Toggle;
         public Vector2 z_Range;
+        public bool z_focusOnTarget;
+        public float z_focusOnTargetSpeed = .75f;
         
         [Header("Orthographic Settings")]
         // Ortho settings

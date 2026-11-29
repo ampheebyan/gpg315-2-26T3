@@ -13,8 +13,8 @@ namespace PUCS.Scripts
     }
     public class PucsFollower : MonoBehaviour
     {
-        public new PucsCamera camera;
-
+        public new Transform camera;
+        private PucsCamera _pucsCamera;
         public List<Pose> poses = new();
 
         public bool loop;
@@ -25,19 +25,25 @@ namespace PUCS.Scripts
         
         public void StartPath()
         {
-            camera.SetPauseState(true);
+            _pucsCamera.SetPauseState(true);
             _index = 0;
             running = true;
         }
 
         public void StopPath()
         {
-            camera.SetPauseState(false);
+            _pucsCamera.SetPauseState(false);
             running = false;
         }
 
         private void Awake()
         {
+            camera.TryGetComponent(out PucsCamera _pucsCamera);
+            if (_pucsCamera == null)
+            {
+                enabled = false;
+                return;
+            }
             if(onAwake) StartPath();
         }
 #if UNITY_EDITOR
@@ -65,8 +71,8 @@ namespace PUCS.Scripts
             if (poses.Count == 0) return;
             Pose current = poses[_index];
 
-            camera.transform.position = Vector3.MoveTowards(camera.transform.position, current.Position, camera.cameraSettings.f_pathSpeed * Time.deltaTime);
-            camera.transform.rotation = Quaternion.RotateTowards(camera.transform.rotation, Quaternion.Euler(current.Rotation), camera.cameraSettings.f_pathSpeed * Time.deltaTime);
+            camera.transform.position = Vector3.MoveTowards(camera.transform.position, current.Position, _pucsCamera.cameraSettings.f_pathSpeed * Time.deltaTime);
+            camera.transform.rotation = Quaternion.RotateTowards(camera.transform.rotation, Quaternion.Euler(current.Rotation), _pucsCamera.cameraSettings.f_pathSpeed * Time.deltaTime);
 
             if (Vector3.Distance(camera.transform.position, current.Position) < .1f)
             {

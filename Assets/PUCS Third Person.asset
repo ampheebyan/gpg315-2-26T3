@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: PUCS Third Person
   m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsCameraSettings
   cameraType: 2
-  sh_intensity: 0
-  z_Toggle: 0
-  z_Range: {x: 0, y: 0}
+  sh_intensity: 10
+  sh_decay: 0.75
+  z_Range: {x: 60, y: 30}
   orthographic: 0
   o_size: 0
   tp_followSpeed: 5
   tp_offset: {x: 0, y: 2, z: -5}
   tp_lookAt: 1
   tp_rotateBasedOnObject: 1
-  f_pathSpeed: 0
+  f_pathSpeed: 1
   td_height: 10
   td_smoothSpeed: 5
   td_snapToGround: 0

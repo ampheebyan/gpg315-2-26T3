@@ -1,6 +1,8 @@
 using System;
+using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace PUCS.Scripts
 {
@@ -17,10 +19,20 @@ namespace PUCS.Scripts
 
         private bool _pause;
         private float _tp_cYaw;
+        private float _sh_value;
+        private float _sh_seed;
+        private Quaternion _sh_rotationOffset;
+        private Vector3 _sh_positionOffset;
+
+        public float z_value;
+        private float _z_baseFOV;
+        private float _z_baseOSize;
         public void SetPauseState(bool pause) => _pause = pause;
-        
+        public void Shake(float value) => _sh_value =+ value;
         public virtual void Awake()
         {
+
+            _sh_seed = Random.value * 1337;
             if (cameraSettings == null)
             {
                 PucsLogger.Log("No camera settings, assuming defaults.");
@@ -34,6 +46,8 @@ namespace PUCS.Scripts
                 {
                     PucsLogger.Log("Camera found on current GameObject.");
                     SetCameraSettings();
+                    _z_baseOSize = _cam.orthographicSize;
+                    _z_baseFOV = _cam.fieldOfView;
                 }
                 else
                 {
@@ -44,6 +58,8 @@ namespace PUCS.Scripts
             else
             {
                 SetCameraSettings();
+                _z_baseOSize = _cam.orthographicSize;
+                _z_baseFOV = _cam.fieldOfView;
             }
         }
 
@@ -58,10 +74,24 @@ namespace PUCS.Scripts
             if (_cam && cameraSettings) SetCameraSettings();
         }
 
+        private void Update()
+        {
+            if (_sh_value > 0f)
+            {
+                float s = _sh_value * _sh_value;
+                float t = Time.time * cameraSettings.sh_intensity;
+                _sh_positionOffset = new Vector3(.75f * s * (Mathf.PerlinNoise(_sh_seed, t) * 2f - 1f), .75f * s * (Mathf.PerlinNoise(_sh_seed + 1f, t) * 2f - 1f), .75f * s * (Mathf.PerlinNoise(_sh_seed + 2f, t) * 2f - 1f));
+                _sh_rotationOffset = Quaternion.Euler(.75f * s * (Mathf.PerlinNoise(_sh_seed, t) * 2f - 1f), .75f * s * (Mathf.PerlinNoise(_sh_seed + 1f, t) * 2f - 1f), .75f * s * (Mathf.PerlinNoise(_sh_seed + 2f, t) * 2f - 1f));
+                _sh_value = Mathf.Clamp(_sh_value - cameraSettings.sh_decay * Time.deltaTime, 0, 1f);
+            }
+        }
+
         private void LateUpdate()
         {
             // Don't do anything if Target is null or the PucsCamera is Cinematic!
-            if (target == null || _pause || cameraSettings.cameraType == PucsCameraType.Cinematic) return;
+            if (!target) return;
+            if (_pause || cameraSettings.cameraType == PucsCameraType.Cinematic) return;
+            
             switch (cameraSettings.cameraType)
             {
                 case PucsCameraType.Sidescroll:
@@ -80,7 +110,7 @@ namespace PUCS.Scripts
                     if (cameraSettings.tp_rotateBasedOnObject)
                     {
                         transform.rotation = Quaternion.Slerp(transform.rotation, target.rotation, cameraSettings.tp_followSpeed * Time.deltaTime);
-                    } else if(cameraSettings.tp_lookAt) transform.LookAt(target);
+                    } else if(cameraSettings.tp_lookAt && z_value <= 0f) transform.LookAt(target);
                     break;
                 case PucsCameraType.TopDown:
                     Vector3 td_pos = new Vector3(target.position.x, target.position.y + cameraSettings.td_height, target.position.z);
@@ -93,6 +123,31 @@ namespace PUCS.Scripts
                     break;
             }   
             
+            transform.position += _sh_positionOffset;
+            transform.eulerAngles += _sh_rotationOffset.eulerAngles;
+            if (z_value > 0f)
+            {
+                if (cameraSettings.z_focusOnTarget)
+                {
+                    Quaternion t = Quaternion.LookRotation(target.position - transform.position);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, t, z_value);
+                }
+                if (cameraSettings.orthographic)
+                {
+                    float val = Mathf.Lerp(cameraSettings.z_Range.x, cameraSettings.z_Range.y, z_value);
+                    _cam.orthographicSize = val;
+                }
+                else
+                {
+                    float val = Mathf.Lerp(cameraSettings.z_Range.x, cameraSettings.z_Range.y, z_value);
+                    _cam.fieldOfView = val;
+                }
+            }
+            else if (z_value <= 0)
+            {
+                _cam.orthographicSize = cameraSettings.o_size;
+                _cam.fieldOfView = _z_baseFOV;
+            }
         }
     }
 }
