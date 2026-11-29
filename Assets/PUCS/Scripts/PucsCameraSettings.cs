@@ -38,7 +38,7 @@ namespace PUCS.Scripts
         
         [Header("PucsFollower Settings")]
         // PucsFollower settings
-        public float f_pathSpeed;
+        public float f_pathSpeed = 1f;
 
         [Header("Top Down Settings")]
         // TopDown settings

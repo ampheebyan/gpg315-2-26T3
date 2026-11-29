@@ -25,15 +25,20 @@ namespace PUCS.Scripts
         
         public void StartPath()
         {
+            camera.SetPauseState(true);
             _index = 0;
             running = true;
         }
 
-        public void StopPath() => running = false;
+        public void StopPath()
+        {
+            camera.SetPauseState(false);
+            running = false;
+        }
 
         private void Awake()
         {
-            if(onAwake) running = true;
+            if(onAwake) StartPath();
         }
 #if UNITY_EDITOR
         private void OnDrawGizmos()
@@ -53,22 +58,21 @@ namespace PUCS.Scripts
             }
         }
 #endif
-        private void Update()
+        private void LateUpdate()
         {
-            if(camera == null) return;
-            camera.SetPauseState(running);
+            if(!camera) return;
             if (!running) return;
             if (poses.Count == 0) return;
             Pose current = poses[_index];
 
-            transform.position = Vector3.MoveTowards(transform.position, current.Position, camera.cameraSettings.f_pathSpeed * Time.deltaTime);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(current.Rotation), camera.cameraSettings.f_pathSpeed * Time.deltaTime);
+            camera.transform.position = Vector3.MoveTowards(camera.transform.position, current.Position, camera.cameraSettings.f_pathSpeed * Time.deltaTime);
+            camera.transform.rotation = Quaternion.RotateTowards(camera.transform.rotation, Quaternion.Euler(current.Rotation), camera.cameraSettings.f_pathSpeed * Time.deltaTime);
 
-            if (transform.position == current.Position)
+            if (Vector3.Distance(camera.transform.position, current.Position) < .1f)
             {
                 if (_index == poses.Count - 1)
                 {
-                    if(loop) _index = 0; else running = false;
+                    if(loop) _index = 0; else StopPath();
                 } else _index++;
             }
         }

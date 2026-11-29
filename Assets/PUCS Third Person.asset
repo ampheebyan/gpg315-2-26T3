@@ -21,6 +21,7 @@ MonoBehaviour:
   tp_followSpeed: 5
   tp_offset: {x: 0, y: 2, z: -5}
   tp_lookAt: 1
+  tp_rotateBasedOnObject: 1
   f_pathSpeed: 0
   td_height: 10
   td_smoothSpeed: 5

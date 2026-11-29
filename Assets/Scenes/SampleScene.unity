@@ -464,12 +464,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcb43fe96bf157a4db7b0815a49faa9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsFollower
-  camera: {fileID: 0}
+  camera: {fileID: 963194229}
   poses:
   - Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0}
+  - Position: {x: 0, y: 0, z: 1.4}
+    Rotation: {x: 0, y: 0, z: 0}
+  - Position: {x: 1.22, y: 1.07, z: 4.38}
+    Rotation: {x: 0, y: 0, z: 0}
+  - Position: {x: 2.75, y: 2.03, z: 7}
+    Rotation: {x: -21.2, y: 53.56, z: 0}
+  - Position: {x: 5.04, y: 3.37, z: 10.04}
+    Rotation: {x: 57.6, y: 53.56, z: 0}
   loop: 0
-  onAwake: 0
+  onAwake: 1
 --- !u!4 &1403494762
 Transform:
   m_ObjectHideFlags: 0
