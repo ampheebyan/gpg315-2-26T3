@@ -8,8 +8,10 @@ namespace PUCS.Scripts
     {
         private Camera _cam;
         public Camera Camera => _cam;
-        
         public PucsCameraSettings cameraSettings;
+
+        // This can be null, and is primarily for non-Cinematic types.
+        public Transform Target;
         public virtual void Awake()
         {
             if (cameraSettings == null)
@@ -41,12 +43,20 @@ namespace PUCS.Scripts
         private void SetCameraSettings()
         {
             _cam.orthographic = cameraSettings.orthographic;
-            _cam.orthographicSize = cameraSettings.orthographicSize;
+            _cam.orthographicSize = cameraSettings.o_size;
         }
 
         private void OnValidate()
         {
             if (_cam && cameraSettings) SetCameraSettings();
+        }
+
+        private void LateUpdate()
+        {
+            // Don't do anything if Target is null or the PucsCamera is Cinematic!
+            if (Target == null || cameraSettings.cameraType == PucsCameraType.Cinematic) return;
+            
+            
         }
     }
 }
