@@ -14,32 +14,44 @@ namespace PUCS.Scripts
     public class PucsCameraSettings : ScriptableObject
     {
         public PucsCameraType cameraType;
-
+        
+        [Header("Shake Settings")]
         // Camera shake intensity
         public float sh_intensity;
         
+        [Header("Zoom Settings")]
         // Scroll zoom
         public bool z_Toggle;
         public Vector2 z_Range;
         
+        [Header("Orthographic Settings")]
         // Ortho settings
         public bool orthographic;
         public float o_size;
         
+        [Header("Third Person Settings")]
         // Third person follow settings
         public float tp_followSpeed;
-        public float tp_followDistance;
+        public Vector3 tp_offset = new (0f, 2f, -5f);
+        public bool tp_lookAt;
+        public bool tp_rotateBasedOnObject;
         
+        [Header("PucsFollower Settings")]
         // PucsFollower settings
         public float f_pathSpeed;
-        
+
+        [Header("Top Down Settings")]
         // TopDown settings
         public float td_height = 10f;
+        public float td_smoothSpeed = 5f;
+        public bool td_snapToGround;
         
+        [Header("Sidescroll Settings")]
         // Sidescroll settings
         public float s_offset = 10f;
             // bounds X = min, Y = max 
-        public float s_boundsCenter;
-        public Vector3 s_boundsSize = new (1f, 1f, 1f);
+        public Vector2 s_boundsX = Vector2.one;
+        public Vector2 s_boundsY = Vector2.one;
+        public float s_smoothSpeed = 5f;
     }
 }

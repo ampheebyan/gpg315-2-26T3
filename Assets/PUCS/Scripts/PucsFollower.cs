@@ -9,11 +9,11 @@ namespace PUCS.Scripts
     public struct Pose
     {
         public Vector3 Position;
-        public Quaternion Rotation;
+        public Vector3 Rotation;
     }
     public class PucsFollower : MonoBehaviour
     {
-        public PucsCamera camera;
+        public new PucsCamera camera;
 
         public List<Pose> poses = new();
 
@@ -33,20 +33,38 @@ namespace PUCS.Scripts
 
         private void Awake()
         {
-            running = true;
+            if(onAwake) running = true;
         }
+#if UNITY_EDITOR
+        private void OnDrawGizmos()
+        {
+            if (poses == null) return;
+            if (poses.Count == 0) return;
 
+            for (int i = 0; i < poses.Count; i++)
+            {
+                Pose p = poses[i];
+                
+                Gizmos.color = Color.mediumPurple;
+                Gizmos.DrawWireSphere(p.Position, .125f);
+                
+                Gizmos.color = Color.purple;
+                Gizmos.DrawRay(p.Position, Quaternion.Euler(p.Rotation) * Vector3.forward * .25f);
+            }
+        }
+#endif
         private void Update()
         {
+            if(camera == null) return;
+            camera.SetPauseState(running);
             if (!running) return;
             if (poses.Count == 0) return;
-            
             Pose current = poses[_index];
 
             transform.position = Vector3.MoveTowards(transform.position, current.Position, camera.cameraSettings.f_pathSpeed * Time.deltaTime);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, current.Rotation, camera.cameraSettings.f_pathSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(current.Rotation), camera.cameraSettings.f_pathSpeed * Time.deltaTime);
 
-            if (transform.position == current.Position && transform.rotation == current.Rotation)
+            if (transform.position == current.Position)
             {
                 if (_index == poses.Count - 1)
                 {
