@@ -10,23 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5caf6762d034484ba21ee8162a3d8e84, type: 3}
-  m_Name: PUCS Third Person
+  m_Name: PUCS Sidescroll
   m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsCameraSettings
-  cameraType: 2
-  sh_intensity: 10
+  cameraType: 0
+  sh_intensity: 0
   sh_decay: 0.75
-  z_Range: {x: 60, y: 30}
-  orthographic: 0
+  z_Range: {x: 5, y: 1}
+  z_focusOnTarget: 0
+  z_focusOnTargetSpeed: 0.75
+  orthographic: 1
   o_size: 0
-  tp_followSpeed: 5
+  tp_followSpeed: 0
   tp_offset: {x: 0, y: 2, z: -5}
-  tp_lookAt: 1
-  tp_rotateBasedOnObject: 1
-  f_pathSpeed: 1
+  tp_lookAt: 0
+  tp_rotateBasedOnObject: 0
+  f_pathSpeed: 0
   td_height: 10
   td_smoothSpeed: 5
   td_snapToGround: 0
-  s_offset: 10
-  s_boundsX: {x: 1, y: 1}
-  s_boundsY: {x: 1, y: 1}
+  s_offset: 5
+  s_boundsX: {x: -8, y: 8}
+  s_boundsY: {x: -8, y: 8}
   s_smoothSpeed: 5

@@ -1,7 +1,5 @@
-using System;
-using System.Runtime.InteropServices.WindowsRuntime;
+using PUCS.Scripts.Inspector;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace PUCS.Scripts
@@ -13,9 +11,11 @@ namespace PUCS.Scripts
         public Camera Camera => _cam;
         [Header("Phoebe's Ultimate Camera System")]
         public PucsCameraSettings cameraSettings;
-
+        [Space]
         // This can be null, and is primarily for non-Cinematic types.
         public Transform target;
+        [RenameVariable("Zoom")] [Range(0, 1)]
+        public float z_value;
 
         private bool _pause;
         private float _tp_cYaw;
@@ -24,7 +24,6 @@ namespace PUCS.Scripts
         private Quaternion _sh_rotationOffset;
         private Vector3 _sh_positionOffset;
 
-        public float z_value;
         private float _z_baseFOV;
         private float _z_baseOSize;
         public void SetPauseState(bool pause) => _pause = pause;
@@ -67,11 +66,17 @@ namespace PUCS.Scripts
         {
             _cam.orthographic = cameraSettings.orthographic;
             _cam.orthographicSize = cameraSettings.o_size;
+            PucsLogger.Log("Values set.");
+
         }
 
         private void OnValidate()
         {
-            if (_cam && cameraSettings) SetCameraSettings();
+            if (_cam && cameraSettings)
+            {
+                PucsLogger.Log("Camera settings object changed, setting new values.");
+                SetCameraSettings();
+            }
         }
 
         private void Update()

@@ -480,6 +480,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsCamera
   cameraSettings: {fileID: 11400000, guid: 26da2547036e98d4e8359888e2e14179, type: 2}
   target: {fileID: 267720015}
+  z_value: 0
 --- !u!1 &1403494760
 GameObject:
   m_ObjectHideFlags: 0
