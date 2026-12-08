@@ -231,6 +231,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &340467551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 340467553}
+  - component: {fileID: 340467554}
+  m_Layer: 0
+  m_Name: '[PucsFollower] Pose 2'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &340467553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340467551}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.16167396, w: 0.98684424}
+  m_LocalPosition: {x: 2.53, y: 0.38, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1403494762}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 18.608}
+--- !u!114 &340467554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340467551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 588b02f462644e3daf66d8efdb74c398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsFollowerPose
+  comment: 
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,6 +373,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1 &879143835
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 879143837}
+  - component: {fileID: 879143838}
+  m_Layer: 0
+  m_Name: '[PucsFollower] Pose 1'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &879143837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879143835}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.094, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1403494762}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &879143838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879143835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 588b02f462644e3daf66d8efdb74c398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsFollowerPose
+  comment: 
 --- !u!1 &944624532
 GameObject:
   m_ObjectHideFlags: 0
@@ -385,6 +475,7 @@ GameObject:
   - component: {fileID: 963194227}
   - component: {fileID: 963194226}
   - component: {fileID: 963194229}
+  - component: {fileID: 963194230}
   m_Layer: 0
   m_Name: PUCS Camera
   m_TagString: MainCamera
@@ -481,6 +572,65 @@ MonoBehaviour:
   cameraSettings: {fileID: 11400000, guid: 26da2547036e98d4e8359888e2e14179, type: 2}
   target: {fileID: 267720015}
   z_value: 0
+--- !u!114 &963194230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963194225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa25343f57274f409270287ed7849d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsScrollZoom
+  camera: {fileID: 963194229}
+  scrollStep: 0.1
+--- !u!1 &1383803660
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1383803662}
+  - component: {fileID: 1383803661}
+  m_Layer: 0
+  m_Name: '[PucsFollower] Pose 4'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1383803661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383803660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 588b02f462644e3daf66d8efdb74c398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsFollowerPose
+  comment: 
+--- !u!4 &1383803662
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383803660}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.04533443, y: 0.2767175, z: 0.15518782, w: 0.9472534}
+  m_LocalPosition: {x: 4.89, y: 1.17, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1403494762}
+  m_LocalEulerAnglesHint: {x: -9.891, y: 31.19, z: 15.841}
 --- !u!1 &1403494760
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,19 +660,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcb43fe96bf157a4db7b0815a49faa9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsFollower
-  camera: {fileID: 0}
+  camera: {fileID: 963194228}
   poses:
-  - Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0}
-  - Position: {x: 0, y: 0, z: 1.4}
-    Rotation: {x: 0, y: 0, z: 0}
-  - Position: {x: 1.22, y: 1.07, z: 4.38}
-    Rotation: {x: 0, y: 0, z: 0}
-  - Position: {x: 2.75, y: 2.03, z: 7}
-    Rotation: {x: -21.2, y: 53.56, z: 0}
-  - Position: {x: 5.04, y: 3.37, z: 10.04}
-    Rotation: {x: 57.6, y: 53.56, z: 0}
-  loop: 0
+  - {fileID: 879143838}
+  - {fileID: 340467554}
+  - {fileID: 1925161589}
+  - {fileID: 1383803661}
+  - {fileID: 1791845724}
+  loop: 1
   onAwake: 1
 --- !u!4 &1403494762
 Transform:
@@ -536,8 +681,103 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 879143837}
+  - {fileID: 340467553}
+  - {fileID: 1925161590}
+  - {fileID: 1383803662}
+  - {fileID: 1791845725}
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1791845723
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1791845725}
+  - component: {fileID: 1791845724}
+  m_Layer: 0
+  m_Name: '[PucsFollower] Pose 5'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1791845724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791845723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 588b02f462644e3daf66d8efdb74c398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsFollowerPose
+  comment: 
+--- !u!4 &1791845725
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791845723}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.06755115, y: 0.41232657, z: 0.14688537, w: 0.8965759}
+  m_LocalPosition: {x: 7.18, y: 1.94, z: 2.07}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1403494762}
+  m_LocalEulerAnglesHint: {x: -14.02, y: 47.869, z: 12.36}
+--- !u!1 &1925161588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1925161590}
+  - component: {fileID: 1925161589}
+  m_Layer: 0
+  m_Name: '[PucsFollower] Pose 3'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1925161589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925161588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 588b02f462644e3daf66d8efdb74c398, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PUCS.Scripts.PucsFollowerPose
+  comment: 
+--- !u!4 &1925161590
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925161588}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.16167396, w: 0.98684424}
+  m_LocalPosition: {x: 3.7, y: 0.77, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1403494762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

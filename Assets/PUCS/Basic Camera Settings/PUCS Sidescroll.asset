@@ -19,7 +19,7 @@ MonoBehaviour:
   z_focusOnTarget: 0
   z_focusOnTargetSpeed: 0.75
   orthographic: 1
-  o_size: 0
+  o_size: 5
   tp_followSpeed: 0
   tp_offset: {x: 0, y: 2, z: -5}
   tp_lookAt: 0

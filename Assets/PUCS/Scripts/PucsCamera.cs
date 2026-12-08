@@ -23,9 +23,13 @@ namespace PUCS.Scripts
         private float _sh_seed;
         private Quaternion _sh_rotationOffset;
         private Vector3 _sh_positionOffset;
-
+        
+        private Quaternion _z_rotationOffset;
         private float _z_baseFOV;
         private float _z_baseOSize;
+
+        private Vector3 _basePosition;
+        private Quaternion _baseRotation;
         public void SetPauseState(bool pause) => _pause = pause;
         public void Shake(float value) => _sh_value =+ value;
         public virtual void Awake()
@@ -47,6 +51,9 @@ namespace PUCS.Scripts
                     SetCameraSettings();
                     _z_baseOSize = _cam.orthographicSize;
                     _z_baseFOV = _cam.fieldOfView;
+                    _basePosition = _cam.transform.position;
+                    _baseRotation = _cam.transform.rotation;
+                    
                 }
                 else
                 {
@@ -59,13 +66,17 @@ namespace PUCS.Scripts
                 SetCameraSettings();
                 _z_baseOSize = _cam.orthographicSize;
                 _z_baseFOV = _cam.fieldOfView;
+                _basePosition = _cam.transform.position;
+                _baseRotation = _cam.transform.rotation;
             }
         }
 
         private void SetCameraSettings()
         {
             _cam.orthographic = cameraSettings.orthographic;
-            _cam.orthographicSize = cameraSettings.o_size;
+            _cam.orthographicSize = cameraSettings.o_size == 0 ? 5 : cameraSettings.o_size;
+            _cam.transform.position = _basePosition;
+            _cam.transform.rotation = _baseRotation;
             PucsLogger.Log("Values set.");
 
         }
@@ -75,6 +86,8 @@ namespace PUCS.Scripts
             if (_cam && cameraSettings)
             {
                 PucsLogger.Log("Camera settings object changed, setting new values.");
+                _cam.transform.position = _basePosition;
+                _cam.transform.rotation = _baseRotation;
                 SetCameraSettings();
             }
         }
@@ -96,47 +109,47 @@ namespace PUCS.Scripts
             // Don't do anything if Target is null or the PucsCamera is Cinematic!
             if (!target) return;
             if (_pause || cameraSettings.cameraType == PucsCameraType.Cinematic) return;
-            
-            switch (cameraSettings.cameraType)
+            if (z_value > 0f && cameraSettings.z_focusOnTarget)
             {
-                case PucsCameraType.Sidescroll:
-                    float x = Mathf.Clamp(target.position.x, cameraSettings.s_boundsX.x, cameraSettings.s_boundsX.y);
-                    float y = Mathf.Clamp(target.position.y, cameraSettings.s_boundsY.x, cameraSettings.s_boundsY.y);
-                    
-                    Vector3 s_pos = new Vector3(x, y, transform.position.z);
-                    transform.position = Vector3.Lerp(transform.position, s_pos,
-                        cameraSettings.s_smoothSpeed * Time.deltaTime);
-                    break;
-                case PucsCameraType.ThirdPerson:
-                    Vector3 offset = cameraSettings.tp_offset;
-                    if (cameraSettings.tp_rotateBasedOnObject) offset = target.rotation * cameraSettings.tp_offset;
-                    Vector3 tp_pos = target.position + offset;
-                    transform.position = Vector3.Lerp(transform.position, tp_pos, cameraSettings.tp_followSpeed * Time.deltaTime);
-                    if (cameraSettings.tp_rotateBasedOnObject)
-                    {
-                        transform.rotation = Quaternion.Slerp(transform.rotation, target.rotation, cameraSettings.tp_followSpeed * Time.deltaTime);
-                    } else if(cameraSettings.tp_lookAt && z_value <= 0f) transform.LookAt(target);
-                    break;
-                case PucsCameraType.TopDown:
-                    Vector3 td_pos = new Vector3(target.position.x, target.position.y + cameraSettings.td_height, target.position.z);
-                    transform.position = Vector3.Lerp(transform.position, td_pos, cameraSettings.td_smoothSpeed * Time.deltaTime);
-                    if (cameraSettings.td_snapToGround) transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-                    else transform.LookAt(target);
-                    break;
-                default:
-                    enabled = false;
-                    break;
-            }   
-            
-            transform.position += _sh_positionOffset;
-            transform.eulerAngles += _sh_rotationOffset.eulerAngles;
+                Quaternion t = Quaternion.LookRotation(target.position - transform.position);
+                transform.rotation = Quaternion.Slerp(transform.rotation, t, z_value);
+            }
+            else
+            {
+                switch (cameraSettings.cameraType)
+                {
+                    case PucsCameraType.Sidescroll:
+                        float x = Mathf.Clamp(target.position.x, cameraSettings.s_boundsX.x, cameraSettings.s_boundsX.y);
+                        float y = Mathf.Clamp(target.position.y, cameraSettings.s_boundsY.x, cameraSettings.s_boundsY.y);
+                        
+                        Vector3 s_pos = new Vector3(x, y, transform.position.z);
+                        transform.position = Vector3.Lerp(transform.position, s_pos,
+                            cameraSettings.s_smoothSpeed * Time.deltaTime);
+                        break;
+                    case PucsCameraType.ThirdPerson:
+                        Vector3 offset = cameraSettings.tp_offset;
+                        if (cameraSettings.tp_rotateBasedOnObject) offset = target.rotation * cameraSettings.tp_offset;
+                        Vector3 tp_pos = target.position + offset;
+                        transform.position = Vector3.Lerp(transform.position, tp_pos, cameraSettings.tp_followSpeed * Time.deltaTime);
+                        if (cameraSettings.tp_rotateBasedOnObject)
+                        {
+                            transform.rotation = Quaternion.Slerp(transform.rotation, target.rotation, cameraSettings.tp_followSpeed * Time.deltaTime);
+                        } else if(cameraSettings.tp_lookAt && z_value <= 0f) transform.LookAt(target);
+                        break;
+                    case PucsCameraType.TopDown:
+                        Vector3 td_pos = new Vector3(target.position.x, target.position.y + cameraSettings.td_height, target.position.z);
+                        transform.position = Vector3.Lerp(transform.position, td_pos, cameraSettings.td_smoothSpeed * Time.deltaTime);
+                        if (cameraSettings.td_snapToGround) transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                        else transform.LookAt(target);
+                        break;
+                    default:
+                        enabled = false;
+                        break;
+                }   
+            }
+
             if (z_value > 0f)
             {
-                if (cameraSettings.z_focusOnTarget)
-                {
-                    Quaternion t = Quaternion.LookRotation(target.position - transform.position);
-                    transform.rotation = Quaternion.Slerp(transform.rotation, t, z_value);
-                }
                 if (cameraSettings.orthographic)
                 {
                     float val = Mathf.Lerp(cameraSettings.z_Range.x, cameraSettings.z_Range.y, z_value);
@@ -153,6 +166,9 @@ namespace PUCS.Scripts
                 _cam.orthographicSize = cameraSettings.o_size;
                 _cam.fieldOfView = _z_baseFOV;
             }
+            
+            transform.position += _sh_positionOffset;
+            transform.eulerAngles += _sh_rotationOffset.eulerAngles;
         }
     }
 }
